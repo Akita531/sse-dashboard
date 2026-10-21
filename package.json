@@ -1,0 +1,19 @@
+{
+    "private": true,
+    "type": "module",
+    "workspaces": [
+        "shared",
+        "backend",
+        "frontend"
+    ],
+
+    "devDependencies": {
+        "@types/node": "^22.10.0",
+        "typescript": "^5.6.3",
+        "tsx": "^4.23.15"
+    },
+    "scripts": {
+        "dev": "node ./backend/src/index.ts",
+        "typecheck": "tsc -p backend && tsc -p frontend && tsc -p shared"
+    }
+}
