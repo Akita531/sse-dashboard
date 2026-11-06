@@ -4,11 +4,15 @@ export function NormalizeHarnessHookToDashboardEvent(rawInput: RawHook): Dashboa
     if(rawInput == null || rawInput == undefined){
         return null;
     }
-    console.log(JSON.stringify(rawInput, null, 5));
+
+    //console.log(JSON.stringify(rawInput, null, 5));
 
     const hookEventName = rawInput.hook_event_name;
     const sessionId = rawInput.session_id;
     const agent_id = rawInput.agent_id;
+
+    console.log("hookEventName: "+ hookEventName);
+    console.log("tool_use_id: "+ rawInput.tool_use_id);
     
     if(!hookEventName || !sessionId){
         return null;

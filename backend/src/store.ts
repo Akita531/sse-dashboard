@@ -13,11 +13,10 @@ export function createStore(emit: (serverMessage: ServerMessage) => void) {
     }
 
     const snapshot = (): ServerMessage => ({ type: 'snapshot', sessions: [...sessions.values()] });
-
+    
     return{
         ingestEvent,
         snapshot,
         sessions
     }
-
 }

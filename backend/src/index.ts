@@ -39,7 +39,7 @@ app.post('/hooks', express.json({limit: '50mb', type: () => true}), (req, res) =
 
     store.sessions.forEach(session => {
         console.log("<<<<<<<<<<<<<<<<<<");
-        console.log(session);
+        //console.log(session);
         console.log("<<<<<<<<<<<<<<<<<<");
     });
 

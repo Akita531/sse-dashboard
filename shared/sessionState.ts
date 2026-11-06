@@ -1,4 +1,4 @@
-import type { DashboardEvent, Session, ToolCall } from "./dashboardTypes";
+import type { DashboardEvent, ServerMessage, Session, ToolCall } from "./dashboardTypes";
 
 export function createSession(sessionId: string): Session {
     const newSession: Session = { 
@@ -33,5 +33,31 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
         default:
             return session;
 
+    }
+}
+
+export function applyMessage(sessions: Session[], serverMessage: ServerMessage): Session[] {
+    switch(serverMessage.type){
+        case 'snapshot':
+            return serverMessage.sessions;
+        case 'event':
+            {
+                const currentSession = sessions.find(x => x.sessionId === serverMessage.event.sessionId);
+                
+                // For new session just return a new array with new session
+                if(!currentSession){
+                    const newSession = createSession(serverMessage.event.sessionId);
+                    const session = applyEvent(newSession, serverMessage.event);
+                    return [...sessions, session]
+                }
+                
+                const session = applyEvent(currentSession, serverMessage.event);
+                return session === currentSession ? sessions : 
+                sessions.map(x => {
+                    return x.sessionId === session.sessionId ? session : x
+                });
+            }
+        default:
+            return sessions;
     }
 }
