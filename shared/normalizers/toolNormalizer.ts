@@ -18,6 +18,7 @@ export function normalizeTarget(toolName: string | undefined, toolInput: unknown
         }
         case 'Artifact':
         case 'AskUserQuestion':
+            return 'Unknown target'
         case 'Bash':{
             const input = toolInput as BashInput;
             return input.command;
@@ -25,6 +26,7 @@ export function normalizeTarget(toolName: string | undefined, toolInput: unknown
         case 'CronCreate':
         case 'CronDelete':
         case 'CronList':
+            return 'Unknown target'
         case 'Edit':{
             const input = toolInput as EditInput;
             return input.file_path;
@@ -65,6 +67,7 @@ export function normalizeTarget(toolName: string | undefined, toolInput: unknown
         case 'SendMessage':
         case 'SendUserFile':
         case 'ShareOnboardingGuide':
+            return 'Unknown target'
         case 'Skill':{
             const input = toolInput as SkillInput
             return input.skill
