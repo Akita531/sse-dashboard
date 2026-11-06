@@ -1,4 +1,5 @@
 import { AgentTree } from './AgentHierarchy';
+import { Panel } from './Panel';
 import { useDashboard } from './useDashboard'
 
 function App() {
@@ -11,10 +12,17 @@ function App() {
 
   return (
     <>
-      <h3>Online: {String(connected)}</h3>
-
-      {latestSession && <AgentTree agents={latestSession.agents}/>}
-      <ul>{listSessionTools}</ul>
+      <div className="app">
+        <span>Online: {String(connected)}</span>
+        <div className="grid">
+          <Panel title="Agents">
+            {latestSession && <AgentTree agents={latestSession.agents}/>}
+          </Panel>
+          <Panel title="Tools">
+            <ul>{listSessionTools}</ul>
+          </Panel>
+        </div>
+      </div>
     </>
   )
 }
