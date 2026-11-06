@@ -1,7 +1,7 @@
 import express from 'express'
 import { createSseHub } from './sseMain.ts';
 import type { ErrorRequestHandler } from 'express';
-import { NormalizeHarnessHookToDashboardEvent } from '@ccd/shared';
+import { normalizeHarnessHookToDashboardEvent } from '@ccd/shared';
 import type { RawHook } from '@ccd/shared' 
 import { createStore } from './store.ts';
 
@@ -31,18 +31,11 @@ app.get('/api/events', sseHub.handler(() => store.snapshot()));
 
 app.post('/hooks', express.json({limit: '50mb', type: () => true}), (req, res) => {
     console.log("\n============================ ");
-    const dashboardEvent = NormalizeHarnessHookToDashboardEvent(req.body as RawHook);
+    const dashboardEvent = normalizeHarnessHookToDashboardEvent(req.body as RawHook);
     if(dashboardEvent){
         store.ingestEvent(dashboardEvent);
     }
-    console.log("\n============================ ");
-
-    store.sessions.forEach(session => {
-        console.log("<<<<<<<<<<<<<<<<<<");
-        //console.log(session);
-        console.log("<<<<<<<<<<<<<<<<<<");
-    });
-
+    console.log(`\n HOOK HAPPENED: ${dashboardEvent?.type}`);
     console.log("\n============================ ");
 
     res.status(200).json({});

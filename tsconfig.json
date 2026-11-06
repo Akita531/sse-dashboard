@@ -1,6 +1,10 @@
 {
     "compilerOptions" : {
         "rewriteRelativeImportExtensions": true,
-        "allowImportingTsExtensions" : true
+        "allowImportingTsExtensions" : true,
+        "target": "es2024",
+        "strict": true,
+        "verbatimModuleSyntax": true,
+        "module": "nodenext"
     }
 }

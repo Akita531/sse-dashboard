@@ -1,5 +1,4 @@
-import { enableCompileCache } from "module";
-import type { DashboardEvent, ServerMessage, Session, ToolCall } from "./dashboardTypes";
+import type { DashboardEvent, ServerMessage, Session, ToolCall } from "./dashboardTypes.ts";
 
 export function createSession(sessionId: string): Session {
     const newSession: Session = { 
@@ -20,7 +19,7 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
             {
                 const newTool: ToolCall = {
                     toolUseId: event.toolUseId,
-                    tool: event.tool,
+                    toolName: event.toolName,
                     agentId: event.agentId,
                     startedAt: event.receivedAt,
                     target: event.target,
@@ -51,7 +50,6 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
 
         default:
             return session;
-
     }
 }
 

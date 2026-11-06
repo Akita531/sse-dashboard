@@ -9,7 +9,7 @@ export type DashboardEvent = BaseDashboardEvent & (
     | { type: 'session_end'; }
     | { type: 'prompt'; text: string }
     | { type: 'stop'; }
-    | { type: 'tool_start';  toolUseId: string, tool: string, target: string }
+    | { type: 'tool_start';  toolUseId: string, toolName: string, target: string }
     | { type: 'tool_end'; toolUseId: string, durationMs?: number | undefined, failed: boolean }
     | { type: 'subagent_start'; agentType: string, agentId: string}
     | { type: 'subagent_stop'; agentId: string}
@@ -19,7 +19,7 @@ export type DashboardEvent = BaseDashboardEvent & (
 
 export type ToolCall = {
     toolUseId: string,
-    tool: string,
+    toolName: string,
     agentId: string,
     target: string,
     status: 'running' | 'ok' | 'failed' | 'interrupted',
