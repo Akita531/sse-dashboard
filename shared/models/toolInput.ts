@@ -52,3 +52,22 @@ export type GrepInput = CommonFields & {
     "-i": boolean,
     multiline: boolean 
 }
+
+export type BashInput = CommonFields & {
+    command: string,
+    run_in_background: boolean,
+    description?: string | undefined,
+    timeout?: number | undefined,
+}
+
+export type SkillInput = CommonFields & {
+    skill: string
+}
+
+
+export type AgentInput = CommonFields & {
+    prompt: string,
+    description: string,
+    subagent_type: string,
+    model?: string | undefined
+}

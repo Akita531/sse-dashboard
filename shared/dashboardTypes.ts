@@ -14,6 +14,7 @@ export type DashboardEvent = BaseDashboardEvent & (
     | { type: 'subagent_start'; agentType: string, agentId: string}
     | { type: 'subagent_stop'; agentId: string}
     | { type: 'instructions'; filePath: string, memoryType: string, loadReason: string, triggerFilePath: string, parentFilePath: string }
+    | { type: 'user_prompt_expansion'; commandName: string, expansionType: 'slash_command' | 'mcp_prompt', commandSource: string }
 )
 
 

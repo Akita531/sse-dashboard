@@ -1,4 +1,4 @@
-import type { EditInput, GlobInput, GrepInput, ReadInput, WriteInput } from "../models/toolInput.ts";
+import type { AgentInput, BashInput, EditInput, GlobInput, GrepInput, ReadInput, SkillInput, WriteInput } from "../models/toolInput.ts";
 
 export function normalizeTarget(toolName: string | undefined, toolInput: unknown): string {
     if(!toolName){
@@ -12,10 +12,16 @@ export function normalizeTarget(toolName: string | undefined, toolInput: unknown
     }
 
     switch(toolName){
-        case 'Agent':
+        case 'Agent':{
+            const input = toolInput as AgentInput
+            return input.description
+        }
         case 'Artifact':
         case 'AskUserQuestion':
-        case 'Bash':
+        case 'Bash':{
+            const input = toolInput as BashInput;
+            return input.command;
+        }
         case 'CronCreate':
         case 'CronDelete':
         case 'CronList':
@@ -59,7 +65,10 @@ export function normalizeTarget(toolName: string | undefined, toolInput: unknown
         case 'SendMessage':
         case 'SendUserFile':
         case 'ShareOnboardingGuide':
-        case 'Skill':
+        case 'Skill':{
+            const input = toolInput as SkillInput
+            return input.skill
+        }
         case 'SubagentHandback':
         case 'TaskCreate':
         case 'TaskGet':
@@ -74,6 +83,7 @@ export function normalizeTarget(toolName: string | undefined, toolInput: unknown
         case 'Workflow':
         default:
             console.log("WARNING: Unhandled tool name " + {toolName});
+            console.log("\t Unhandled tool input " + {toolInput});
             return 'Unknown target'
     }
 }

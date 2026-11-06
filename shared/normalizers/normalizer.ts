@@ -58,6 +58,12 @@ export function normalizeHarnessHookToDashboardEvent(rawInput: RawHook): Dashboa
                 loadReason: rawInput.load_reason ?? "Unknown load reason",
                 triggerFilePath: rawInput.trigger_file_path ?? "Unknown path to the file whose access triggered this load",
                 parentFilePath: rawInput.parent_file_path ?? "Unknown path to the parent instruction file that included this instruction" };
+        case "UserPromptExpansion":
+            return {...eventBaseFields, type: 'user_prompt_expansion',
+                expansionType: rawInput.expansion_type,
+                commandName: rawInput.command_name, 
+                commandSource: rawInput.command_source, 
+            }
         default: 
             return null;
     }

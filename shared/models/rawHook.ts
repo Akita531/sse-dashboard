@@ -40,6 +40,12 @@ export interface AdditionalFields {
   load_reason?: string
   trigger_file_path?: string,
   parent_file_path?: string
+
+  // UserPromptExpansion
+  expansion_type: string,
+  command_name: string,
+  command_args: string,
+  command_source: string,
 }
 
 export type RawHook = CommonFields & AdditionalFields
