@@ -1,6 +1,6 @@
 import type { AgentInput, BashInput, EditInput, GlobInput, GrepInput, ReadInput, SkillInput, WriteInput } from "../models/toolInput.ts";
 
-export function normalizeTarget(toolName: string | undefined, toolInput: unknown): string {
+export function normalizeToolTarget(toolName: string | undefined, toolInput: unknown): string {
     if(!toolName){
         return `ERROR: ToolName is missing: ${toolName}`
     }
@@ -16,17 +16,10 @@ export function normalizeTarget(toolName: string | undefined, toolInput: unknown
             const input = toolInput as AgentInput
             return input.description
         }
-        case 'Artifact':
-        case 'AskUserQuestion':
-            return 'Unknown target'
         case 'Bash':{
             const input = toolInput as BashInput;
             return input.command;
         }
-        case 'CronCreate':
-        case 'CronDelete':
-        case 'CronList':
-            return 'Unknown target'
         case 'Edit':{
             const input = toolInput as EditInput;
             return input.file_path;
@@ -46,6 +39,10 @@ export function normalizeTarget(toolName: string | undefined, toolInput: unknown
         case 'Grep':{
             const input = toolInput as GrepInput;
             return input.pattern;
+        }
+        case 'Skill':{
+            const input = toolInput as SkillInput
+            return input.skill
         }
         case 'EndConversation':
         case 'EnterPlanMode':
@@ -67,11 +64,11 @@ export function normalizeTarget(toolName: string | undefined, toolInput: unknown
         case 'SendMessage':
         case 'SendUserFile':
         case 'ShareOnboardingGuide':
-            return 'Unknown target'
-        case 'Skill':{
-            const input = toolInput as SkillInput
-            return input.skill
-        }
+        case 'Artifact':
+        case 'AskUserQuestion':
+        case 'CronCreate':
+        case 'CronDelete':
+        case 'CronList':
         case 'SubagentHandback':
         case 'TaskCreate':
         case 'TaskGet':
@@ -85,8 +82,10 @@ export function normalizeTarget(toolName: string | undefined, toolInput: unknown
         case 'WebSearch':
         case 'Workflow':
         default:
-            console.log("WARNING: Unhandled tool name " + {toolName});
-            console.log("\t Unhandled tool input " + {toolInput});
+            console.log("WARNING: Unhandled tool name ");
+            console.log(toolName);
+            console.log("\t Unhandled tool input ")
+            console.log(toolInput);
             return 'Unknown target'
     }
 }

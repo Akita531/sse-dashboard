@@ -9,9 +9,9 @@ export type DashboardEvent = BaseDashboardEvent & (
     | { type: 'session_end'; }
     | { type: 'prompt'; text: string }
     | { type: 'stop'; }
-    | { type: 'tool_start';  toolUseId: string, toolName: string, target: string }
+    | { type: 'tool_start';  toolUseId: string, toolName: string, target: string, subagent_type?: string, description?: string }
     | { type: 'tool_end'; toolUseId: string, durationMs?: number | undefined, failed: boolean }
-    | { type: 'subagent_start'; agentType: string, agentId: string}
+    | { type: 'subagent_start'; agentType: string, agentId: string }
     | { type: 'subagent_stop'; agentId: string}
     | { type: 'instructions'; filePath: string, memoryType: string, loadReason: string, triggerFilePath: string, parentFilePath: string }
     | { type: 'user_prompt_expansion'; commandName: string, expansionType: string | 'slash_command' | 'mcp_prompt', commandSource: string }
@@ -28,9 +28,11 @@ export type ToolCall = {
     durationMs?: number | undefined,
     //usage?: 
     sharedBy?: number | undefined
+    subagent_type?: string // needed for SubagentStart hook
+    description?: string // needed for SubagentStart hook
 }
 
-export type Agent = {
+export type DashboardAgent = {
     agentId: string,
     parentId?: string | undefined,
     agentType: string,
@@ -38,7 +40,8 @@ export type Agent = {
     state: 'working' | 'idle' | 'done',
     model?: string | undefined,
     contextTokens?: number | undefined,
-    outputTokens?: number | undefined
+    outputTokens?: number | undefined,
+    spawnToolUseId?: string | undefined
 }
 
 export type Prompt = {
@@ -51,7 +54,7 @@ export type Session = {
     cwd: string,
     status: 'active' | 'inactive',
     tools: ToolCall[],
-    agents: Agent[],
+    agents: DashboardAgent[],
     prompts: Prompt[],
     instructions: string[]
 }

@@ -30,6 +30,8 @@ export interface AdditionalFields {
   // SubagentStop / Stop
   agent_transcript_path?: string
   stop_hook_active?: boolean
+  subagent_type?: string
+  description?: string
 
   // SessionEnd
   reason?: string
@@ -48,4 +50,4 @@ export interface AdditionalFields {
   command_source: string,
 }
 
-export type RawHook = CommonFields & AdditionalFields
+export type RawHookInput = CommonFields & AdditionalFields

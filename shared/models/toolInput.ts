@@ -1,4 +1,4 @@
-import type { CommonFields } from "./rawHook.ts"
+import type { CommonFields } from "./rawHookInput.ts"
 
 type ToolInput = {
     // Grep
@@ -63,7 +63,6 @@ export type BashInput = CommonFields & {
 export type SkillInput = CommonFields & {
     skill: string
 }
-
 
 export type AgentInput = CommonFields & {
     prompt: string,

@@ -1,8 +1,8 @@
 import type { DashboardEvent } from '../dashboardTypes.ts'
-import type { RawHook } from '../models/rawHook.ts';
-import { normalizeTarget } from './toolNormalizer.ts';
+import type { RawHookInput } from '../models/rawHookInput.ts';
+import { normalizeToolTarget } from './toolNormalizer.ts';
 
-export function normalizeHarnessHookToDashboardEvent(rawInput: RawHook): DashboardEvent | null {
+export function normalizeHarnessHookToDashboardEvent(rawInput: RawHookInput): DashboardEvent | null {
     if(rawInput == null || rawInput == undefined){
         return null;
     }
@@ -33,7 +33,9 @@ export function normalizeHarnessHookToDashboardEvent(rawInput: RawHook): Dashboa
                 type: 'tool_start', 
                 toolUseId: rawInput.tool_use_id ?? "Unknown tool id", 
                 toolName: rawInput.tool_name ?? "Unknown tool name", 
-                target: normalizeTarget(rawInput.tool_name, rawInput.tool_input) };
+                target: normalizeToolTarget(rawInput.tool_name, rawInput.tool_input),
+                subagent_type: rawInput.subagent_type,
+                description: rawInput.description };
         case "PostToolUse":
         case "PostToolUseFailure":
             if(!rawInput.tool_use_id){
