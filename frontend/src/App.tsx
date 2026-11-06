@@ -6,7 +6,7 @@ function App() {
   const listSessionTools = sessions.map(session => {
     return <ul key={session.sessionId}>{
       session.tools.map(tool =>
-        <li key={tool.toolUseId}>{tool.tool}: {tool.status}</li>
+        <li key={tool.toolUseId}>{tool.tool}: {tool.status} | duration: {String(tool.durationMs)}</li>
       )}</ul>
     })
 

@@ -10,7 +10,7 @@ export type DashboardEvent = BaseDashboardEvent & (
     | { type: 'prompt'; text: string }
     | { type: 'stop'; }
     | { type: 'tool_start';  toolUseId: string, tool: string, target: string }
-    | { type: 'tool_end'; toolUseId: string, durationMs?: number | undefined }
+    | { type: 'tool_end'; toolUseId: string, durationMs?: number | undefined, failed: boolean }
     | { type: 'subagent_start'; agentType: string, agentId: string}
     | { type: 'subagent_stop'; agentId: string}
     | { type: 'instructions'; filePath: string, memoryType: string, loadReason: string, triggerFilePath: string, parentFilePath: string }

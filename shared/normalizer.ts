@@ -5,19 +5,14 @@ export function NormalizeHarnessHookToDashboardEvent(rawInput: RawHook): Dashboa
         return null;
     }
 
-    //console.log(JSON.stringify(rawInput, null, 5));
-
     const hookEventName = rawInput.hook_event_name;
     const sessionId = rawInput.session_id;
-    const agent_id = rawInput.agent_id;
-
-    console.log("hookEventName: "+ hookEventName);
-    console.log("tool_use_id: "+ rawInput.tool_use_id);
     
     if(!hookEventName || !sessionId){
         return null;
     }
     
+    const agent_id = rawInput.agent_id;
     const eventBaseFields = { sessionId, receivedAt: Date.now(), agentId: agent_id ?? 'main' };
 
     switch(hookEventName){
@@ -44,7 +39,8 @@ export function NormalizeHarnessHookToDashboardEvent(rawInput: RawHook): Dashboa
             }
             return { ...eventBaseFields, type: 'tool_end', 
                 toolUseId: rawInput.tool_use_id ?? "Unknown tool id", 
-                durationMs: rawInput.duration_ms };
+                durationMs: rawInput.duration_ms,
+                failed: hookEventName === "PostToolUseFailure" };
         case "SubagentStart":
             return { ...eventBaseFields, 
                 type: 'subagent_start', 

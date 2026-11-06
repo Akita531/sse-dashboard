@@ -1,3 +1,4 @@
+import { enableCompileCache } from "module";
 import type { DashboardEvent, ServerMessage, Session, ToolCall } from "./dashboardTypes";
 
 export function createSession(sessionId: string): Session {
@@ -30,6 +31,24 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
                 return newSession;
             }
         case "tool_end":
+            {
+                const currentTool = session.tools.find(x => x.toolUseId === event.toolUseId);
+                if(!currentTool){
+                    return session;
+                }
+
+                const newSession: Session = { ...session, tools: [...session.tools.map(x => {
+                    if(x.toolUseId === currentTool.toolUseId){
+                        x.status = !event.failed ? "ok" : "failed"
+                        x.durationMs = event.durationMs;
+                        return {...x};
+                    }
+                    return x;
+                })] };
+
+                return newSession;
+            }
+
         default:
             return session;
 
