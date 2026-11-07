@@ -65,7 +65,8 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
                 ]
             }
         }
-        case "stop": {
+        case "stop": 
+        case "stop_failure": {
             const mainAgent = session.agents.find(x => x.agentId === event.agentId && x.agentType === 'main');
             if(!mainAgent){
                 console.log(`ERROR: Main agent with id ${event.agentId} not found`);
