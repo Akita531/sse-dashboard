@@ -9,13 +9,14 @@ export function ToolsTable({ agent, tools }: { agent: DashboardAgent | undefined
     
     const toolsRows = tools.map(x =><ToolRow key={x.toolUseId} tool={x}/>)
     return(
-        <table>
+        <table className="tool-table">
             <caption>{agent.agentType}</caption>
             <thead>
                 <tr>
-                    <th>Status</th>
-                    <th>Tool</th>
-                    <th>Duration (ms)</th>
+                    <th className="col-tool">Tool</th>
+                    <th className="col-status">Status</th>
+                    <th className="col-duration">Duration (ms)</th>
+                    <th>Target</th>
                 </tr>
             </thead>
             <tbody>
@@ -28,9 +29,10 @@ export function ToolsTable({ agent, tools }: { agent: DashboardAgent | undefined
 export function ToolRow({ tool }: { tool: ToolCall }){
     return(
         <tr>
-            <td>{tool.status}</td>
             <td>{tool.toolName}</td>
-            <td>{tool.durationMs != undefined && Math.round(tool.durationMs)}</td>
+            <td>{tool.status}</td>
+            <td className="duration">{tool.durationMs != undefined && Math.round(tool.durationMs)}</td>
+            <td className="target" title={tool.target}>{tool.target}</td>
         </tr>
     )
 }
