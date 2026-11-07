@@ -1,0 +1,147 @@
+{
+    "hooks":{
+        "SessionStart": [
+            {
+                "hooks" : [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ],
+        "UserPromptSubmit": [
+            {
+                "hooks" : [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ],
+        "PreToolUse": [
+            {
+                "hooks" : [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ],
+        "PostToolUse": [
+            {
+                "hooks" : [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ],
+        "PostToolUseFailure": [
+            {
+                "hooks" : [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ],
+        "SubagentStart": [
+            {
+                "hooks" : [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ],
+        "SubagentStop": [
+            {
+                "hooks" : [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ],
+        "Stop": [
+            {
+                "hooks" : [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ],
+        "SessionEnd": [
+            {
+                "hooks" : [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ],
+        "InstructionsLoaded": [
+            {
+                "hooks" : [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ],
+        "UserPromptExpansion": [
+            {
+                "hooks": [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ]
+    }
+}
