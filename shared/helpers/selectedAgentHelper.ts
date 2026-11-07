@@ -1,4 +1,4 @@
-import type { DashboardAgent, Session, ToolCall } from "../dashboardTypes.ts";
+import type { DashboardAgent, Session, ToolCall } from "../models/dashboardTypes.ts";
 
 export function getSelectedAgentAndTools(session: Session | undefined, selectedAgentId: string | null): { agent: DashboardAgent | undefined, tools: ToolCall[] }{
     if(!session){

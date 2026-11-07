@@ -1,4 +1,4 @@
-import type { DashboardEvent, ServerMessage, Session, ToolCall, DashboardAgent, Prompt } from "./dashboardTypes.ts";
+import type { DashboardEvent, ServerMessage, Session, ToolCall, DashboardAgent, Prompt } from "./models/dashboardTypes.ts";
 
 export function createSession(sessionId: string): Session {
     const newAgent: DashboardAgent = {
