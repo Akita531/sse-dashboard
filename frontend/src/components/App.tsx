@@ -10,7 +10,6 @@ function App() {
   const latestSession = sessions.at(-1);
   const agentSelection: AgentSelection = useAgentSelection(latestSession);
   
-
   return (
     <>
       <div className="app">
