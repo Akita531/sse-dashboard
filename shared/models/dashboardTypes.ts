@@ -9,6 +9,7 @@ export type DashboardEvent = BaseDashboardEvent & (
     | { type: 'session_end'; }
     | { type: 'prompt'; text: string }
     | { type: 'stop'; }
+    | { type: 'stop_failure'; }
     | { type: 'tool_start';  toolUseId: string, toolName: string, target: string, subagent_type?: string, description?: string }
     | { type: 'tool_end'; toolUseId: string, durationMs?: number | undefined, failed: boolean }
     | { type: 'subagent_start'; agentType: string, agentId: string }

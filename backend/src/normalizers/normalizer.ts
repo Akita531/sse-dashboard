@@ -52,6 +52,7 @@ export function normalizeHarnessHookToDashboardEvent(rawInput: RawHookInput): Da
         case "SubagentStop":
             return { ...eventBaseFields, type: 'subagent_stop'};
         case "Stop":
+        case "StopFailure":
             return { ...eventBaseFields, type: 'stop' };
         case "InstructionsLoaded":
             return { ...eventBaseFields, type: 'instructions',

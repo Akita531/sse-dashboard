@@ -104,6 +104,19 @@
                 ]
             }
         ],
+        "StopFailure": [
+            {
+                "hooks" : [
+                    {
+                        "type": "http",
+                        "url": "http://127.0.0.1:3021/hooks",
+                        "timeout": 10,
+                        "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
+                        "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    }
+                ]
+            }
+        ],
         "SessionEnd": [
             {
                 "hooks" : [
