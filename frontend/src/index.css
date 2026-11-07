@@ -115,7 +115,7 @@ button { font: inherit; }
 .tool-table tbody tr:hover { background: #ffffff0d; }
 
 .tool-table .col-status { width: 90px; }
-.tool-table .col-tool { width: 110px; }
+.tool-table .col-tool { width: 140px; }
 .tool-table .col-duration { width: 90px; text-align: right; }
 .tool-table td.duration { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
 
