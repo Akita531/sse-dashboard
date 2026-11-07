@@ -75,8 +75,9 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
             return {...session,
                 agents: [
                     ...session.agents.map(x => {
-                        if(x.agentId === mainAgent.agentId){
+                        if(x.agentId === mainAgent.agentId || x.state === 'working'){
                             x.state = 'idle';
+                            return x;
                         }
                         return x;
                     })
