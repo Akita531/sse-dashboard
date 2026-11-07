@@ -14,10 +14,9 @@ export type DashboardEvent = BaseDashboardEvent & (
     | { type: 'tool_end'; toolUseId: string, durationMs?: number | undefined, failed: boolean }
     | { type: 'subagent_start'; agentType: string, agentId: string }
     | { type: 'subagent_stop'; agentId: string}
-    | { type: 'instructions'; filePath: string, memoryType: string, loadReason: string, triggerFilePath: string, parentFilePath: string }
+    | { type: 'instructions_loaded'; filePath: string, memoryType: string, loadReason: string, triggerFilePath: string, parentFilePath: string }
     | { type: 'user_prompt_expansion'; commandName: string, expansionType: string | 'slash_command' | 'mcp_prompt', commandSource: string }
 )
-
 
 export type ToolCall = {
     toolUseId: string,
@@ -57,9 +56,17 @@ export type Session = {
     tools: ToolCall[],
     agents: DashboardAgent[],
     prompts: Prompt[],
-    instructions: string[]
+    instructions: Instruction[]
 }
 
 export type ServerMessage = 
     | { type: 'snapshot'; sessions: Session[] }
     | { type: 'event'; event: DashboardEvent }
+
+export type Instruction = {
+    agentId: string,
+    filePath: string,
+    memoryType: string,
+    loadReason: string,
+    loadedAt: number
+}

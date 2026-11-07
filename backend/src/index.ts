@@ -11,11 +11,7 @@ const app = express();
 
 const port = 3001;
 
-app.use((req, res, next) => {
-    next();
-});
-
-app.get('/health', (req, res) => {
+app.get('/api/health', (req, res) => {
     var now = Date.now();
     res.send(`healthy! ${now}`);
 });
@@ -28,22 +24,22 @@ process.on('SIGINT', () => {
     process.exit(0);
 })
 
-app.get('/events', sseHub.handler(() => store.snapshot()));
+app.get('/api/events', sseHub.handler(() => store.snapshot()));
 
 app.post('/hooks', express.json({limit: '50mb', type: () => true}), (req, res) => {
-    console.log("\n============================ ");
     const dashboardEvent = normalizeHarnessHookToDashboardEvent(req.body as RawHookInput);
     if(dashboardEvent){
         store.ingestEvent(dashboardEvent);
     }
     console.log(`\nHOOK HAPPENED: ${dashboardEvent?.type}`);
     console.log('launch id:', req.headers['x-launch-id']);
+    console.log('agent id:', dashboardEvent?.agentId);
     console.log("\n============================ ");
 
     res.status(200).json({});
 })
 
-app.post('/launch', originCheck, express.json(), async (req, res) => {
+app.post('/api/launch', originCheck, express.json(), async (req, res) => {
     const launchResult = await launch(req.body?.launchPath);
     if(launchResult.error){
         res.status(launchResult.status!).json({ error: launchResult.error });

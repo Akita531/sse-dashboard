@@ -3,6 +3,7 @@ import { Panel } from '../components/Panel';
 import { useAgentSelection } from '../hooks/useAgentSelection';
 import { useDashboard } from '../hooks/useDashboard'
 import type { AgentSelection } from '../models/agentSelection';
+import { InstructionsContext } from './InstructionsContext';
 import { LaunchInput } from './Launch';
 import { ToolsTable } from './ToolsTable';
 
@@ -20,8 +21,11 @@ function App() {
           <Panel title="Agents">
             {latestSession && <AgentTree agents={latestSession.agents} selectedAgentId={agentSelection.agent?.agentId} onSelect={agentSelection.select}/>}
           </Panel>
-          <Panel title="Tools">
-            <ToolsTable agent={agentSelection.agent} tools={agentSelection.tools} />
+          <Panel title={`Tools: ${agentSelection.agent?.agentType ?? '-'}`}>
+            <ToolsTable tools={agentSelection.tools} />
+          </Panel>
+          <Panel title={`Instructions Context: ${agentSelection.agent?.agentType ?? '-'}`}>
+            <InstructionsContext instructions={agentSelection.instructions} />
           </Panel>
         </div>
       </div>

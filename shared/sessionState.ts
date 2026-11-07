@@ -1,4 +1,4 @@
-import type { DashboardEvent, ServerMessage, Session, ToolCall, DashboardAgent, Prompt } from "./models/dashboardTypes.ts";
+import type { DashboardEvent, ServerMessage, Session, ToolCall, DashboardAgent, Prompt, Instruction } from "./models/dashboardTypes.ts";
 
 export function createSession(sessionId: string): Session {
     const newAgent: DashboardAgent = {
@@ -134,6 +134,24 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
                     x.state = 'done';
                     return x;
                 })],
+            }
+        }
+        case "instructions_loaded": {
+            const loaded = session.instructions.find(x => x.agentId === event.agentId && x.filePath === event.filePath);
+            if(loaded){
+                return session;
+            }
+
+            const newInstruction: Instruction = {
+                agentId: event.agentId,
+                filePath: event.filePath,
+                memoryType: event.memoryType,
+                loadReason: event.loadReason,
+                loadedAt: event.receivedAt
+            }
+
+            return { ...session,
+                instructions: [...session.instructions, newInstruction]
             }
         }
 

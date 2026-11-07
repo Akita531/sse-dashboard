@@ -55,7 +55,7 @@ export function normalizeHarnessHookToDashboardEvent(rawInput: RawHookInput): Da
         case "StopFailure":
             return { ...eventBaseFields, type: 'stop' };
         case "InstructionsLoaded":
-            return { ...eventBaseFields, type: 'instructions',
+            return { ...eventBaseFields, type: 'instructions_loaded',
                 filePath: rawInput.file_path ?? "Unknown file path",
                 memoryType: rawInput.memory_type ?? "Unknown scope of the file",
                 loadReason: rawInput.load_reason ?? "Unknown load reason",

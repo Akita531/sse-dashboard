@@ -1,16 +1,15 @@
-import type { DashboardAgent, ToolCall } from "@ccd/shared";
+import type { ToolCall } from "@ccd/shared";
 
-export function ToolsTable({ agent, tools }: { agent: DashboardAgent | undefined, tools: ToolCall[] }){
-    if(!agent){
+export function ToolsTable({ tools }: { tools: ToolCall[] }){
+    if(!tools){
         return(
-            <p className="empty">No selected agent</p>
+            <p className="empty">No tools invoked</p>
         )
     }
     
     const toolsRows = tools.map(x =><ToolRow key={x.toolUseId} tool={x}/>)
     return(
         <table className="tool-table">
-            <caption>{agent.agentType}</caption>
             <thead>
                 <tr>
                     <th className="col-tool">Tool</th>
