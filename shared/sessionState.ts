@@ -42,13 +42,15 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
                     return session;
                 }
 
-                const newSession: Session = { ...session, tools: [...session.tools.map(x => {
+                const newSession: Session = { ...session, tools: session.tools.map(x => {
                     if(x.toolUseId === currentTool.toolUseId){
-                        x.status = !event.failed ? "ok" : "failed"
-                        x.durationMs = event.durationMs;
+                        return { ...x, 
+                            status: !event.failed ? "ok" : "failed",
+                            durationMs: event.durationMs
+                        }
                     }
                     return x;
-                })] };
+                })};
 
                 return newSession;
             }
@@ -74,15 +76,12 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
             }
 
             return {...session,
-                agents: [
-                    ...session.agents.map(x => {
-                        if(x.agentId === mainAgent.agentId || x.state === 'working'){
-                            x.state = 'idle';
-                            return x;
+                agents: session.agents.map(x => {
+                        if(x.agentId === event.agentId){
+                            return { ...x, state: 'idle' };
                         }
                         return x;
                     })
-                ]
             };
         }
         case "subagent_start": {
@@ -114,26 +113,25 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
             }
 
             return {...session,
-                agents: [...session.agents.map(x => {
+                agents: session.agents.map(x => {
                     if(x.agentId === currentAgent.agentId){
-                        x.state = 'done';
+                        return { ...x, state: 'done' };
                     }
                     return x;
-                })]
+                })
             };
         }
         case "session_end": {
             return {...session, 
-                tools: [...session.tools.map(x => {
+                tools: session.tools.map(x => {
                     if(x.status === 'running'){
-                        x.status = 'interrupted';
+                        return { ...x, status: 'interrupted' };
                     }
                     return x;
-                })],
-                agents: [...session.agents.map(x => {
-                    x.state = 'done';
-                    return x;
-                })],
+                }),
+                agents: session.agents.map(x => {
+                    return { ...x, state: 'done' };
+                }),
             }
         }
         case "instructions_loaded": {
