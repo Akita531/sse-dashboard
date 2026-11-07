@@ -15,7 +15,7 @@ app.use((req, res, next) => {
     next();
 });
 
-app.get('/api/health', (req, res) => {
+app.get('/health', (req, res) => {
     var now = Date.now();
     res.send(`healthy! ${now}`);
 });
@@ -28,7 +28,7 @@ process.on('SIGINT', () => {
     process.exit(0);
 })
 
-app.get('/api/events', sseHub.handler(() => store.snapshot()));
+app.get('/events', sseHub.handler(() => store.snapshot()));
 
 app.post('/hooks', express.json({limit: '50mb', type: () => true}), (req, res) => {
     console.log("\n============================ ");
@@ -43,7 +43,7 @@ app.post('/hooks', express.json({limit: '50mb', type: () => true}), (req, res) =
     res.status(200).json({});
 })
 
-app.post('/api/launch', originCheck, express.json(), async (req, res) => {
+app.post('/launch', originCheck, express.json(), async (req, res) => {
     const launchResult = await launch(req.body?.launchPath);
     if(launchResult.error){
         res.status(launchResult.status!).json({ error: launchResult.error });

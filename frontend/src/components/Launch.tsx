@@ -14,7 +14,7 @@ export function LaunchInput(){
         setLaunchId(null);
 
         try {
-            const result = await fetch('/api/launch', {
+            const result = await fetch('/launch', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

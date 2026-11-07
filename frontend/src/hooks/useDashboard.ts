@@ -8,7 +8,7 @@ export function useDashboard() {
 
 
     useEffect(() => {
-        const eventSource = new EventSource('/api/events');
+        const eventSource = new EventSource('/events');
         eventSource.onopen = () => {
             setConnected(true);
         }
