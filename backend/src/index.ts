@@ -1,7 +1,7 @@
 import express from 'express'
 import { createSseHub } from './sseMain.ts';
 import type { ErrorRequestHandler } from 'express';
-import { normalizeHarnessHookToDashboardEvent } from '@ccd/shared';
+import { normalizeHarnessHookToDashboardEvent } from './normalizers/normalizer.ts';
 import type { RawHookInput } from '@ccd/shared' 
 import { createStore } from './store.ts';
 

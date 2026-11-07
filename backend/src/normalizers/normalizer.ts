@@ -1,5 +1,5 @@
-import type { DashboardEvent } from '../dashboardTypes.ts'
-import type { RawHookInput } from '../models/rawHookInput.ts';
+import type { DashboardEvent } from '@ccd/shared'
+import type { RawHookInput } from '@ccd/shared';
 import { normalizeToolTarget } from './toolNormalizer.ts';
 
 export function normalizeHarnessHookToDashboardEvent(rawInput: RawHookInput): DashboardEvent | null {

@@ -1,4 +1,4 @@
-import type { AgentInput, BashInput, EditInput, GlobInput, GrepInput, ReadInput, SkillInput, WriteInput } from "../models/toolInput.ts";
+import type { AgentInput, BashInput, EditInput, GlobInput, GrepInput, ReadInput, SkillInput, WriteInput } from "@ccd/shared";
 
 export function normalizeToolTarget(toolName: string | undefined, toolInput: unknown): string {
     if(!toolName){
