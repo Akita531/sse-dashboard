@@ -3,6 +3,7 @@ import { Panel } from '../components/Panel';
 import { useAgentSelection } from '../hooks/useAgentSelection';
 import { useDashboard } from '../hooks/useDashboard'
 import type { AgentSelection } from '../models/agentSelection';
+import { LaunchInput } from './Launch';
 import { ToolsTable } from './ToolsTable';
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
     <>
       <div className="app">
         <span>Online: {String(connected)}</span>
+        <LaunchInput/>
         <div className="grid">
           <Panel title="Agents">
             {latestSession && <AgentTree agents={latestSession.agents} selectedAgentId={agentSelection.agent?.agentId} onSelect={agentSelection.select}/>}

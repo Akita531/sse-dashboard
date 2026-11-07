@@ -44,7 +44,7 @@ app.post('/hooks', express.json({limit: '50mb', type: () => true}), (req, res) =
 })
 
 app.post('/api/launch', originCheck, express.json(), async (req, res) => {
-    const launchResult = await launch(req.body?.cwd);
+    const launchResult = await launch(req.body?.launchPath);
     if(launchResult.error){
         res.status(launchResult.status!).json({ error: launchResult.error });
     } else{

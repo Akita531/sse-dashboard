@@ -1,11 +1,11 @@
 import { spawn } from "node:child_process";
 import { realpath, stat } from "node:fs/promises";
 import path from "node:path";
-import type { LaunchResult } from "./models/launchTypes.ts";
+import type { LaunchResult } from "../../shared/models/launchTypes.ts";
 import { randomUUID } from "node:crypto";
 
-export async function launch(input: unknown): Promise<LaunchResult>{
-    const validationResult = await validateCwd(input);
+export async function launch(launchPath: unknown): Promise<LaunchResult>{
+    const validationResult = await validatePath(launchPath);
     if(validationResult.error || !validationResult.dir){
         return { status: 400, error: validationResult.error};
     }
@@ -44,7 +44,7 @@ type CwdResult = {
     error?: string
 }
 
-export async function validateCwd(input: unknown): Promise<CwdResult> {
+export async function validatePath(input: unknown): Promise<CwdResult> {
     if(typeof input !== 'string' || input.trim() === ''){
         return { error: 'Folder is required' }
     }

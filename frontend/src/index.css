@@ -120,3 +120,15 @@ button { font: inherit; }
 .tool-table td.duration { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
 
 .tool-table td.target { overflow: hidden; text-overflow: ellipsis; opacity: 0.85; }
+
+.launch-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; max-width: 900px; }
+.launch-input { width: 100%; background: var(--panel); color: var(--text); border: 2px solid var(--line); border-radius: 6px; padding: 5px 10px; font: inherit; font-size: 13px; font-family: ui-monospace, Consolas, monospace; }
+.launch-input::placeholder { color: var(--muted); }
+.launch-input:focus { outline: none; box-shadow: 0 0 0 3px #d4a02a40; }
+.launch-input:disabled { opacity: 0.6; }
+.launch-button { background: var(--line); color: var(--bg); border: 2px solid var(--line); border-radius: 6px; padding: 5px 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.launch-button:hover:not(:disabled) { filter: brightness(1.12); }
+.launch-button:focus-visible { outline: none; box-shadow: 0 0 0 3px #d4a02a66; }
+.launch-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.launch-status { grid-column: 1 / -1; min-height: 1.5em; margin: 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.launch-status.error { color: var(--failed); }
