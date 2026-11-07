@@ -1,21 +1,5 @@
 import type { CommonFields } from "./rawHookInput.ts"
 
-type ToolInput = {
-    // Grep
-    pattern?: string, // also Glob
-    path?: string, // also Glob
-    output_mode?: string
-
-    // Bash
-    command?: string, // also: PowerShell
-    description?: string, // also: PowerShell
-    timeout?: number, // also: PowerShell
-    run_in_background?: boolean, // also: PowerShell
-
-    // PowerShell
-    //...
-}
-
 export type ToolSearchInput = CommonFields & {
     query: string,
     max_results: number

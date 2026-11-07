@@ -16,7 +16,6 @@ app.use((req, res, next) => {
 });
 
 app.get('/api/health', (req, res) => {
-    console.log('health checked');
     var now = Date.now();
     res.send(`healthy! ${now}`);
 });
