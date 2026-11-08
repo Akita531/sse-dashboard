@@ -76,34 +76,6 @@ export function normalizeToolTarget(toolName: string | undefined, toolInput: unk
         case 'SubagentHandback':{
             return '';
         }
-        case 'EnterPlanMode':
-        case 'ExitPlanMode':
-        case 'EnterWorktree':
-        case 'ExitWorktree':
-        case 'LSP':
-        case 'Monitor':
-        case 'NotebookEdit':
-        case 'PushNotification':
-        case 'RemoteTrigger':
-        case 'ScheduleWakeup':
-        case 'SendUserFile':
-        case 'ShareOnboardingGuide':
-        case 'Artifact':
-        case 'AskUserQuestion':
-        case 'CronCreate':
-        case 'CronDelete':
-        case 'CronList':
-        case 'TaskCreate':
-        case 'TaskGet':
-        case 'TaskList':
-        case 'TaskStop':
-        case 'TaskUpdate':
-        case 'TodoWrite':
-        case 'ToolSearch':
-        case 'WaitForMcpServers':
-        case 'WebFetch':
-        case 'WebSearch':
-        case 'Workflow':
         default:
             console.log("WARNING: Unhandled tool name ");
             console.log(toolName);
