@@ -1,4 +1,4 @@
-import type { AgentInput, BashInput, EditInput, GlobInput, GrepInput, ReadInput, SkillInput, WriteInput } from "@ccd/shared";
+import type { AgentInput, BashInput, EditInput, GlobInput, GrepInput, ListAgentsInput, ListMcpResourcesInput, PowerShellInput, ReadInput, ReadMcpResourceInput, ReportFindingsInput, SendFeedbackInput, SendMessageInput, SkillInput, WriteInput } from "@ccd/shared";
 
 export function normalizeToolTarget(toolName: string | undefined, toolInput: unknown): string {
     if(!toolName){
@@ -44,24 +44,48 @@ export function normalizeToolTarget(toolName: string | undefined, toolInput: unk
             const input = toolInput as SkillInput
             return input.skill
         }
+        case 'PowerShell':{
+            const input = toolInput as PowerShellInput;
+            return input.command;
+        }
+        case 'ListMcpResourcesTool':{
+            const input = toolInput as ListMcpResourcesInput;
+            return input.server ?? 'all servers';
+        }
+        case 'ReadMcpResourceTool':{
+            const input = toolInput as ReadMcpResourceInput;
+            return `${input.server}: ${input.uri}`;
+        }
+        case 'ReportFindings':{
+            const input = toolInput as ReportFindingsInput;
+            return `${input.findings.length} findings`;
+        }
+        case 'ListAgents':{
+            const input = toolInput as ListAgentsInput;
+            return input.q ?? '';
+        }
+        case 'SendFeedback':{
+            const input = toolInput as SendFeedbackInput;
+            return input.title;
+        }
+        case 'SendMessage':{
+            const input = toolInput as SendMessageInput;
+            return `to ${input.to}`;
+        }
         case 'EndConversation':
+        case 'SubagentHandback':{
+            return '';
+        }
         case 'EnterPlanMode':
         case 'ExitPlanMode':
         case 'EnterWorktree':
         case 'ExitWorktree':
-        case 'ListAgents':
-        case 'ListMcpResourcesTool':
         case 'LSP':
         case 'Monitor':
         case 'NotebookEdit':
-        case 'Powershell':
         case 'PushNotification':
-        case 'ReadMcpResourceTool':
         case 'RemoteTrigger':
-        case 'ReportFindings':
         case 'ScheduleWakeup':
-        case 'SendFeedback':
-        case 'SendMessage':
         case 'SendUserFile':
         case 'ShareOnboardingGuide':
         case 'Artifact':
@@ -69,7 +93,6 @@ export function normalizeToolTarget(toolName: string | undefined, toolInput: unk
         case 'CronCreate':
         case 'CronDelete':
         case 'CronList':
-        case 'SubagentHandback':
         case 'TaskCreate':
         case 'TaskGet':
         case 'TaskList':

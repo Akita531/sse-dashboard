@@ -135,6 +135,8 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
             }
         }
         case "instructions_loaded": {
+            console.log('filePath: ',event.filePath);
+            console.log('memoryType: ',event.memoryType);
             const loaded = session.instructions.find(x => x.agentId === event.agentId && x.filePath === event.filePath);
             if(loaded){
                 return session;

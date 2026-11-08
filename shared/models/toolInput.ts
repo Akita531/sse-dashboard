@@ -54,3 +54,40 @@ export type AgentInput = CommonFields & {
     subagent_type: string,
     model?: string | undefined
 }
+
+export type PowerShellInput = CommonFields & {
+    command: string,
+    description?: string | undefined,
+    timeout?: number | undefined,
+    run_in_background?: boolean | undefined
+}
+
+export type ListMcpResourcesInput = CommonFields & {
+    server?: string | undefined
+}
+
+export type ReadMcpResourceInput = CommonFields & {
+    server: string,
+    uri: string
+}
+
+export type ReportFindingsInput = CommonFields & {
+    findings: unknown[],
+    level?: string | undefined
+}
+
+export type ListAgentsInput = CommonFields & {
+    q?: string | undefined,
+    channel?: string | undefined
+}
+
+export type SendFeedbackInput = CommonFields & {
+    type: string,
+    title: string,
+    details: string
+}
+
+export type SendMessageInput = CommonFields & {
+    to: string,
+    message: string
+}
