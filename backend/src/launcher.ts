@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { realpath, stat } from "node:fs/promises";
 import path from "node:path";
-import type { LaunchResult } from "../../shared/models'/api/launch'Types.ts";
+import type { LaunchResult } from "../../shared/models/launchTypes.ts";
 import { randomUUID } from "node:crypto";
 
 export async function launch(launchPath: unknown): Promise<LaunchResult>{
