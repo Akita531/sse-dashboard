@@ -1,11 +1,11 @@
 import express from 'express'
 import { createSseHub } from './sseMain.ts';
 import type { ErrorRequestHandler } from 'express';
-import { normalizeHarnessHookToDashboardEvent } from './normalizers/normalizer.ts';
 import type { RawHookInput } from '@ccd/shared' 
 import { createStore } from './store.ts';
 import type { Request, Response, NextFunction } from 'express';
 import { launch } from './launcher.ts';
+import { ingestReceivedHook, saveReceivedHook } from './services/hookService.ts';
 
 const app = express();
 
@@ -27,15 +27,7 @@ process.on('SIGINT', () => {
 app.get('/api/events', sseHub.handler(() => store.snapshot()));
 
 app.post('/hooks', express.json({limit: '50mb', type: () => true}), (req, res) => {
-    const dashboardEvent = normalizeHarnessHookToDashboardEvent(req.body as RawHookInput);
-    if(dashboardEvent){
-        store.ingestEvent(dashboardEvent);
-    }
-    console.log(`\nHOOK HAPPENED: ${dashboardEvent?.type}`);
-    console.log('launch id:', req.headers['x-launch-id']);
-    console.log('agent id:', dashboardEvent?.agentId);
-    console.log("\n============================ ");
-
+    ingestReceivedHook(req.body as RawHookInput, store.ingestEvent);
     res.status(200).json({});
 })
 
