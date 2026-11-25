@@ -70,3 +70,10 @@ export type Instruction = {
     loadReason: string,
     loadedAt: number
 }
+
+export type SessionSummary = {
+    sessionId: string,
+    cwd: string,
+    startedAt: number,
+    endedAt: number
+}

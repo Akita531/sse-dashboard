@@ -48,6 +48,8 @@ button { font: inherit; }
 .reach { grid-column: 1 / 6; }
 .agents { grid-column: 6 / 11; }
 
+.history { flex: 1; min-height: 0; display: grid; gap: 10px; grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);}
+
 .panel { border: 3px solid var(--line); border-radius: 8px; background: var(--panel); display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .panel h2 { margin: 0; padding: 6px 12px 2px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--line); }
 .panel-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 12px 10px; font-size: 13px; display: flex; flex-direction: column; }

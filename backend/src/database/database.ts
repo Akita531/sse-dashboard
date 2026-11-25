@@ -1,11 +1,11 @@
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
-const dataPath = path.resolve(import.meta.dirname, 'data');
+const dataPath = path.resolve(import.meta.dirname, 'data/dashboardHistory.db');
 export const database = new DatabaseSync(dataPath);
 const sessionsTableSql = `CREATE TABLE IF NOT EXISTS session (
     id TEXT PRIMARY KEY,
-    created_at INTEGER NOT NULL,
+    started_at INTEGER NOT NULL,
     ended_at INTEGER,
     cwd TEXT
 );`

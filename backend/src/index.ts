@@ -6,6 +6,7 @@ import { createStore } from './store.ts';
 import type { Request, Response, NextFunction } from 'express';
 import { launch } from './launcher.ts';
 import { ingestReceivedHook, saveReceivedHook } from './services/hookService.ts';
+import { getEndedSessions, getSession } from './services/sessionService.ts';
 
 const app = express();
 
@@ -22,14 +23,32 @@ const store = createStore(sseHub.broadcast);
 process.on('SIGINT', () => {
     sseHub.close();
     process.exit(0);
-})
+});
 
 app.get('/api/events', sseHub.handler(() => store.snapshot()));
 
+app.get('/api/sessions', (req, res) => res.json(getEndedSessions()));
+
 app.post('/hooks', express.json({limit: '50mb', type: () => true}), (req, res) => {
-    ingestReceivedHook(req.body as RawHookInput, store.ingestEvent);
+    if(!req.body){
+        console.log("ERROR: no request body found in hook endpoint.");
+    }
+    const rawInput = req.body as RawHookInput;
+    const receivedAt = Date.now();
+    saveReceivedHook(rawInput, receivedAt);
+    ingestReceivedHook(rawInput, receivedAt, store.ingestEvent);
+
     res.status(200).json({});
-})
+});
+
+app.get('/api/sessions/:id', (req, res) => {
+    const session = getSession(req.params.id);
+    if(!session){
+        res.status(400).json({ error: `Session with id ${req.params.id} not found.` });
+        return;
+    }
+    res.json(session);
+});
 
 app.post('/api/launch', originCheck, express.json(), async (req, res) => {
     const launchResult = await launch(req.body?.launchPath);
@@ -38,7 +57,7 @@ app.post('/api/launch', originCheck, express.json(), async (req, res) => {
     } else{
         res.json({ launchId: launchResult.launchId });
     }
-})
+});
 
 function originCheck(req: Request, res: Response, next: NextFunction): void {
     const origin = req.headers.origin;

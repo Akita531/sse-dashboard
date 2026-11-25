@@ -1,33 +1,24 @@
-import { AgentTree } from '../components/AgentHierarchy';
-import { Panel } from '../components/Panel';
-import { useAgentSelection } from '../hooks/useAgentSelection';
+import { useState } from 'react';
 import { useDashboard } from '../hooks/useDashboard'
-import type { AgentSelection } from '../models/agentSelection';
-import { InstructionsContext } from './InstructionsContext';
 import { LaunchInput } from './Launch';
-import { ToolsTable } from './ToolsTable';
+import { LiveSessionView } from './views/LiveSessionView';
+import { HistorySessionsView } from './views/HistorySessionsView';
+
+type View = 'live' | 'history';
 
 function App() {
   const { sessions, connected } = useDashboard();
   const latestSession = sessions.at(-1);
-  const agentSelection: AgentSelection = useAgentSelection(latestSession);
+  const [view, setView] = useState<View>('live');
   
   return (
     <>
       <div className="app">
         <span>Online: {String(connected)}</span>
         <LaunchInput/>
-        <div className="grid">
-          <Panel title="Agents">
-            {latestSession && <AgentTree agents={latestSession.agents} selectedAgentId={agentSelection.agent?.agentId} onSelect={agentSelection.select}/>}
-          </Panel>
-          <Panel title={`Tools: ${agentSelection.agent?.agentType ?? '-'}`}>
-            <ToolsTable tools={agentSelection.tools} />
-          </Panel>
-          <Panel title={`Instructions Context: ${agentSelection.agent?.agentType ?? '-'}`}>
-            <InstructionsContext instructions={agentSelection.instructions} />
-          </Panel>
-        </div>
+        <button className={`tab ${view === 'live' ? 'active' : ''}`} onClick={() => setView('live')}>Live</button>
+        <button className={`tab ${view === 'history' ? 'active' : ''}`} onClick={() => setView('history')}>History</button>
+        {view === 'live' ? <LiveSessionView session={latestSession} /> : <HistorySessionsView/> }
       </div>
     </>
   )
