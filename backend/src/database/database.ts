@@ -13,26 +13,30 @@ const sessionsTableSql = `CREATE TABLE IF NOT EXISTS session (
 const agentsTableSql = `CREATE TABLE IF NOT EXISTS agent (
     id TEXT PRIMARY KEY,
     parent_id TEXT,
+    agent_type TEXT,
     created_at INTEGER NOT NULL,
+    ended_at INTEGER,
     session_id TEXT,
     FOREIGN KEY(session_id) REFERENCES session(id)
 );`
 
-const contextFileTableSql = `CREATE TABLE IF NOT EXISTS contextFile (
+const contextFileTableSql = `CREATE TABLE IF NOT EXISTS context_file (
     id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
-    loaded_at INTEGER NOT NULL,
-    hash TEXT NOT NULL,
-    changed_since INTEGER NOT NULL CHECK(changed_since BETWEEN 0 AND 1)
+    content TEXT NOT NULL,
+    hash TEXT NOT NULL
 );`
 
-const contextFileEvalTableSql = `CREATE TABLE IF NOT EXISTS contextFileEval (
+const contextFileLoadTableSql = `CREATE TABLE IF NOT EXISTS context_file_load (
     id TEXT PRIMARY KEY,
     context_file_id TEXT NOT NULL,
     agent_id TEXT NOT NULL,
     agent_goal TEXT,
-    usefulness INTEGER NOT NULL CHECK(usefulness BETWEEN 0 AND 100),
-    FOREIGN KEY(context_file_id) REFERENCES contextFile(id),
+    loaded_at INTEGER NOT NULL,
+    load_reason TEXT,
+    memory_type TEXT,
+    file_path TEXT NOT NULL,
+    FOREIGN KEY(context_file_id) REFERENCES context_file(id),
     FOREIGN KEY(agent_id) REFERENCES agent(id)
 );`
 
@@ -42,7 +46,9 @@ const hookTableSql = `CREATE TABLE IF NOT EXISTS hook (
     session_id TEXT NOT NULL,
     hook_event_name TEXT NOT NULL,
     agent_id TEXT NOT NULL,
-    payload TEXT NOT NULL CHECK(json_valid(payload))
+    payload TEXT NOT NULL CHECK(json_valid(payload)),
+    FOREIGN KEY(agent_id) REFERENCES agent(id),
+    FOREIGN KEY(session_id) REFERENCES session(id)
 );`
 
 database.exec(`
@@ -51,7 +57,7 @@ database.exec(`
     ${sessionsTableSql}
     ${agentsTableSql}
     ${contextFileTableSql}
-    ${contextFileEvalTableSql}
+    ${contextFileLoadTableSql}
     ${hookTableSql}
     `
 );

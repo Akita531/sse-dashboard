@@ -7,6 +7,7 @@ import type { Request, Response, NextFunction } from 'express';
 import { launch } from './launcher.ts';
 import { ingestReceivedHook, saveReceivedHook } from './services/hookService.ts';
 import { getEndedSessions, getSession } from './services/sessionService.ts';
+import { saveContextFile } from './services/contextFileService.ts';
 
 const app = express();
 
@@ -29,11 +30,16 @@ app.get('/api/events', sseHub.handler(() => store.snapshot()));
 
 app.get('/api/sessions', (req, res) => res.json(getEndedSessions()));
 
+app.post('/api/contextfile', express.json({limit: '50mb'}), (req, res) => {
+    saveContextFile(req.body.hook as RawHookInput, req.body.content, Date.now());
+    res.status(200).json({});
+});
+
 app.post('/hooks', express.json({limit: '50mb', type: () => true}), (req, res) => {
-    if(!req.body){
+    const rawInput = req.body as RawHookInput;
+    if(!rawInput){
         console.log("ERROR: no request body found in hook endpoint.");
     }
-    const rawInput = req.body as RawHookInput;
     const receivedAt = Date.now();
     saveReceivedHook(rawInput, receivedAt);
     ingestReceivedHook(rawInput, receivedAt, store.ingestEvent);
@@ -44,7 +50,7 @@ app.post('/hooks', express.json({limit: '50mb', type: () => true}), (req, res) =
 app.get('/api/sessions/:id', (req, res) => {
     const session = getSession(req.params.id);
     if(!session){
-        res.status(400).json({ error: `Session with id ${req.params.id} not found.` });
+        res.status(404).json({ error: `Session with id ${req.params.id} not found.` });
         return;
     }
     res.json(session);

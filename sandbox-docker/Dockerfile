@@ -13,6 +13,9 @@ ENV PATH=$PATH:/usr/local/share/npm-global/bin
 COPY start.sh /usr/local/bin/start.sh
 RUN chmod 755 /usr/local/bin/start.sh
 
+COPY send-context-file.sh /usr/local/bin/send-context-file.sh
+RUN chmod 755 /usr/local/bin/send-context-file.sh
+
 USER node
 
 RUN npm install -g @anthropic-ai/claude-code@2.1.319

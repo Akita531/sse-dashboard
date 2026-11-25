@@ -139,6 +139,11 @@
                         "timeout": 10,
                         "headers": { "X-Launch-Id": "$CCD_LAUNCH_ID" },
                         "allowedEnvVars": ["CCD_LAUNCH_ID"]
+                    },
+                    {
+                        "type": "command",
+                        "command": "/usr/local/bin/send-context-file.sh",
+                        "timeout": 10
                     }
                 ]
             }
