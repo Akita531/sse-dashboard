@@ -16,6 +16,9 @@ RUN chmod 755 /usr/local/bin/start.sh
 COPY send-context-file.sh /usr/local/bin/send-context-file.sh
 RUN chmod 755 /usr/local/bin/send-context-file.sh
 
+COPY send-transcripts.sh /usr/local/bin/send-transcripts.sh
+RUN chmod 755 /usr/local/bin/send-transcripts.sh
+
 USER node
 
 RUN npm install -g @anthropic-ai/claude-code@2.1.319

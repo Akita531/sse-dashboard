@@ -51,6 +51,16 @@ const hookTableSql = `CREATE TABLE IF NOT EXISTS hook (
     FOREIGN KEY(session_id) REFERENCES session(id)
 );`
 
+const transcriptTableSql = `CREATE TABLE IF NOT EXISTS transcript (
+    id TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    agent_id TEXT NOT NULL,
+    meta TEXT,
+    received_at INTEGER NOT NULL,
+    content TEXT NOT NULL,
+    FOREIGN KEY(session_id) REFERENCES session(id)
+);`
+
 database.exec(`
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
@@ -59,5 +69,6 @@ database.exec(`
     ${contextFileTableSql}
     ${contextFileLoadTableSql}
     ${hookTableSql}
+    ${transcriptTableSql}
     `
 );

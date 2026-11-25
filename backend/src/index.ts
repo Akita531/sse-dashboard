@@ -7,7 +7,7 @@ import type { Request, Response, NextFunction } from 'express';
 import { launch } from './launcher.ts';
 import { ingestReceivedHook, saveReceivedHook } from './services/hookService.ts';
 import { getEndedSessions, getSession } from './services/sessionService.ts';
-import { saveContextFile } from './services/contextFileService.ts';
+import { saveContextFile, saveTranscripts } from './services/fileSaveService.ts';
 
 const app = express();
 
@@ -32,6 +32,12 @@ app.get('/api/sessions', (req, res) => res.json(getEndedSessions()));
 
 app.post('/api/contextfile', express.json({limit: '50mb'}), (req, res) => {
     saveContextFile(req.body.hook as RawHookInput, req.body.content, Date.now());
+    res.status(200).json({});
+});
+app.post('/api/transcripts', express.json({limit: '100mb'}), (req, res) => {
+    const { hook, main, subagents } = req.body ?? {};
+    console.log(`Transcripts for ${hook?.session_id}: main ${main?.length ?? 0} chars, ${subagents?.length ?? 0} subagents`);
+    saveTranscripts(hook as RawHookInput | undefined, main, subagents, Date.now());
     res.status(200).json({});
 });
 

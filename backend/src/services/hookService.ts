@@ -29,7 +29,7 @@ export function saveReceivedHook(rawInput: RawHookInput, receivedAt: number){
                 handleUpdateAgentCommand({ agentId: agentId, endedAt: receivedAt });
                 break;
             default:
-                console.log(`WARNING: unhandled save for hook ${rawInput.hook_event_name}`);        
+                //console.log(`WARNING: unhandled save for hook ${rawInput.hook_event_name}`);        
         }
     } catch (err) {
         console.log("ERROR: failed to save hook. ", err);
