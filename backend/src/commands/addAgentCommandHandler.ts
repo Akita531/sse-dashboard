@@ -12,6 +12,12 @@ export function handleAddAgentCommand({ rawInput, createdAt }: AddAgentCommand):
         console.log("ERROR: no session ID found when trying to add agent.");
         return;
     }
+    const isMainAgent = !rawInput.agent_id; // Main agent shouldn't have this field at all
+    // Every subagent has agent_type
+    if(!isMainAgent && !rawInput.agent_type){
+        return;
+    }
+    
     const agentId = rawInput.agent_id ?? `main_${sessionId}`;
     if(selectAgent.get(agentId)){
         return;
