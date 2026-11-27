@@ -1,8 +1,9 @@
+import { getMainAgentId } from "./helpers/agentIdHelper.ts";
 import type { DashboardEvent, ServerMessage, Session, ToolCall, DashboardAgent, Prompt, Instruction } from "./models/dashboardTypes.ts";
 
 export function createSession(sessionId: string): Session {
     const newAgent: DashboardAgent = {
-        agentId: 'main',
+        agentId: getMainAgentId(sessionId),
         agentType: 'main',
         state: 'idle'
     }

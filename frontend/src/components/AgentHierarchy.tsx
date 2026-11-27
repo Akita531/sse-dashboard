@@ -7,7 +7,7 @@ interface AgentTreeProps{
 }
 
 export function AgentTree({ agents, selectedAgentId, onSelect } : AgentTreeProps){
-    const mainAgent = agents.find(x => x.agentId === 'main');
+    const mainAgent = agents.find(x => x.agentType === 'main');
     return(
     <ul className="list">
             {mainAgent && <AgentNode agent={mainAgent} agents={agents} selectedAgentId={selectedAgentId} onSelect={onSelect}/>}

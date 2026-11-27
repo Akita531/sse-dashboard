@@ -10,7 +10,7 @@ export function getSelectedAgentAndTools(session: Session | undefined, selectedA
     if(!session){
         return { agent: undefined, tools: [], instructions: [] }
     }
-    const selectedAgent = session.agents.find(x => x.agentId === selectedAgentId) ?? session.agents.find(x => x.agentId === 'main');
+    const selectedAgent = session.agents.find(x => x.agentId === selectedAgentId) ?? session.agents.find(x => x.agentType === 'main');
     if(!selectedAgent){
         return { agent: undefined, tools: [], instructions: [] }
     }
