@@ -68,5 +68,5 @@ function findPathRuleMatches(frontmatter: Record<string, unknown> | undefined, t
 
 function buildSkillMentionRegex(skillName: string): RegExp{
     const escapedSkillName = skillName.replace(regexSpecialCharacterRegex, '\\$&');
-    return new RegExp(`(^\[^\\w-])/?${escapedSkillName}([^\\w-]|$)`, 'i');
+    return new RegExp(`(^|[^\\w-])/?${escapedSkillName}([^\\w-]|$)`, 'i');
 }

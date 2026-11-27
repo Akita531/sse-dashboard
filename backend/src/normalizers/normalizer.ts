@@ -1,6 +1,7 @@
 import { getMainAgentId, type DashboardEvent } from '@ccd/shared'
 import type { RawHookInput } from '@ccd/shared';
 import { normalizeToolTarget } from './toolNormalizer.ts';
+import { normalizeToolReach } from './reachNormalizer.ts';
 
 export function normalizeHarnessHookToDashboardEvent(rawInput: RawHookInput, receivedAt: number): DashboardEvent | null {
     if(rawInput == null || rawInput == undefined){
@@ -35,7 +36,8 @@ export function normalizeHarnessHookToDashboardEvent(rawInput: RawHookInput, rec
                 toolName: rawInput.tool_name ?? "Unknown tool name", 
                 target: normalizeToolTarget(rawInput.tool_name, rawInput.tool_input),
                 subagent_type: rawInput.subagent_type,
-                description: rawInput.description };
+                description: rawInput.description,
+                ...normalizeToolReach(rawInput.tool_name, rawInput.tool_input) };
         case "PostToolUse":
         case "PostToolUseFailure":
             if(!rawInput.tool_use_id){

@@ -30,7 +30,9 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
                     target: event.target,
                     status: "running",
                     subagent_type: event.subagent_type,
-                    description: event.description
+                    description: event.description,
+                    path: event.path,
+                    reach: event.reach
                 }; 
                 const newSession: Session = { ...session, tools: [...session.tools, newTool] };
 

@@ -4,13 +4,15 @@ export type BaseDashboardEvent = {
     agentId: string
 }
 
+export type Reach = 'inside' | 'internal' | 'outside' | 'shell';
+
 export type DashboardEvent = BaseDashboardEvent & (
     | { type: 'session_start'; cwd?: string | undefined }
     | { type: 'session_end'; }
     | { type: 'prompt'; text: string }
     | { type: 'stop'; }
     | { type: 'stop_failure'; }
-    | { type: 'tool_start';  toolUseId: string, toolName: string, target: string, subagent_type?: string, description?: string }
+    | { type: 'tool_start';  toolUseId: string, toolName: string, target: string, subagent_type?: string, description?: string, path?: string | undefined, reach?: Reach | undefined }
     | { type: 'tool_end'; toolUseId: string, durationMs?: number | undefined, failed: boolean }
     | { type: 'subagent_start'; agentType: string, agentId: string }
     | { type: 'subagent_stop'; agentId: string}
@@ -26,10 +28,11 @@ export type ToolCall = {
     status: 'running' | 'ok' | 'failed' | 'interrupted',
     startedAt: number,
     durationMs?: number | undefined,
-    //usage?: 
-    sharedBy?: number | undefined
-    subagent_type?: string // needed for SubagentStart hook
-    description?: string // needed for SubagentStart hook
+    sharedBy?: number | undefined,
+    subagent_type?: string, // needed for SubagentStart hook
+    description?: string, // needed for SubagentStart hook
+    path?: string |undefined,
+    reach?: Reach | undefined
 }
 
 export type DashboardAgent = {

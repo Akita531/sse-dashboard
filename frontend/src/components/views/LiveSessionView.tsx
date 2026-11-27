@@ -5,6 +5,7 @@ import { Panel } from "../Panel.tsx";
 import { ToolsTable } from "../ToolsTable.tsx";
 import { InstructionsContext } from "../InstructionsContext.tsx";
 import { AgentTree } from "../AgentHierarchy.tsx";
+import { ReachTree } from "../ReachTree.tsx";
 
 type LiveSessionViewProps = { 
   session: Session | undefined,
@@ -24,6 +25,9 @@ export function LiveSessionView({ session, relevance }: LiveSessionViewProps) {
           </Panel>
           <Panel title={`Instructions Context: ${agentSelection.agent?.agentType ?? '-'}`}>
             <InstructionsContext instructions={agentSelection.instructions} relevance={agentRelevance}/>
+          </Panel>
+          <Panel title="Reach">
+            <ReachTree tools={session?.tools ?? []} selectedAgentId={agentSelection.agent?.agentId}/>
           </Panel>
         </div>
     )
