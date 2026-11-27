@@ -6,7 +6,7 @@ import { createStore } from './store.ts';
 import type { Request, Response, NextFunction } from 'express';
 import { launch } from './launcher.ts';
 import { ingestReceivedHook, saveReceivedHook } from './services/hookService.ts';
-import { getEndedSessions, getSession } from './services/sessionService.ts';
+import { getEndedSessions, getSession, getSessionFileRelevance } from './services/sessionService.ts';
 import { saveContextFile, saveTranscripts } from './services/fileSaveService.ts';
 
 const app = express();
@@ -34,6 +34,9 @@ app.post('/api/contextfile', express.json({limit: '50mb'}), (req, res) => {
     saveContextFile(req.body.hook as RawHookInput, req.body.content, Date.now());
     res.status(200).json({});
 });
+
+app.get('/api/sessions/:id/relevance', (req, res) => res.json(getSessionFileRelevance(req.params.id)));
+
 app.post('/api/transcripts', express.json({limit: '100mb'}), (req, res) => {
     const { hook, main, subagents } = req.body ?? {};
     console.log(`Transcripts for ${hook?.session_id}: main ${main?.length ?? 0} chars, ${subagents?.length ?? 0} subagents`);

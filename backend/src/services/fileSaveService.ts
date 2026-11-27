@@ -1,9 +1,10 @@
-import type { RawHookInput } from "@ccd/shared";
+import { getMainAgentId, type RawHookInput } from "@ccd/shared";
 import { handleAddContextFileCommand } from "../commands/addContextFileCommandHandler.ts";
 import { handleAddAgentCommand } from "../commands/addAgentCommandHandler.ts";
 import { handleAddSessionCommand } from "../commands/addSessionCommandHandler.ts";
 import { handleAddTranscriptCommand } from "../commands/addTranscriptCommandHandler.ts";
 import { database } from "../database/database.ts";
+import { analyzeSession } from "./analysisService.ts";
 
 export function saveContextFile(rawInput: RawHookInput | undefined, content: unknown | undefined, receivedAt: number): void{
    if(!rawInput){
@@ -37,7 +38,7 @@ export function saveTranscripts(rawInput: RawHookInput | undefined, main: unknow
     database.exec('BEGIN');
     try{
         ensureSessionIsStored(rawInput, receivedAt);
-        handleAddTranscriptCommand({ sessionId, agentId: `main_${sessionId}`, meta: null, content: main, receivedAt });
+        handleAddTranscriptCommand({ sessionId, agentId: getMainAgentId(sessionId), meta: null, content: main, receivedAt });
         
         subagents.forEach(x => {
             handleAddTranscriptCommand({ sessionId, agentId: x.agentId, meta: x.meta, content: x.content, receivedAt });
@@ -47,6 +48,8 @@ export function saveTranscripts(rawInput: RawHookInput | undefined, main: unknow
         database.exec('ROLLBACK');
         console.log("ERROR: failed to save transcripts. ", err);
     }
+    
+    analyzeSession(sessionId);
 }
 
 function ensureSessionIsStored(rawInput: RawHookInput, receivedAt: number){

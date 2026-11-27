@@ -1,4 +1,4 @@
-import type { DashboardEvent } from '@ccd/shared'
+import { getMainAgentId, type DashboardEvent } from '@ccd/shared'
 import type { RawHookInput } from '@ccd/shared';
 import { normalizeToolTarget } from './toolNormalizer.ts';
 
@@ -15,7 +15,7 @@ export function normalizeHarnessHookToDashboardEvent(rawInput: RawHookInput, rec
     }
     
     const agent_id = rawInput.agent_id;
-    const eventBaseFields = { sessionId, receivedAt, agentId: agent_id ?? 'main' };
+    const eventBaseFields = { sessionId, receivedAt, agentId: agent_id ?? getMainAgentId(sessionId) };
 
     switch(hookEventName){
         case "SessionStart":

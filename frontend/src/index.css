@@ -68,6 +68,7 @@ button { font: inherit; }
 .row .running-tool { color: var(--running); font-size: 12px; }
 .row .type { font-weight: 600; }
 .row .description { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; opacity: 0.85; }
+.row .file { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .status { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .status.running { background: var(--running); }
 .status.ok { background: var(--ok); }
@@ -91,6 +92,7 @@ button { font: inherit; }
 .load-why { padding: 0 4px 2px 66px; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
 .badge.reason.path_glob_match { border-color: var(--exec); color: var(--exec); }
 .badge.reason.nested_traversal { border-color: var(--read); color: var(--read); }
+.badge.relevance { border-color: var(--line); color: var(--line); }
 .list.inherited { opacity: 0.6; }
 
 .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }

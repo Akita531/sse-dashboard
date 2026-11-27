@@ -1,4 +1,4 @@
-import type { Session } from "@ccd/shared";
+import type { FileRelevance, Session } from "@ccd/shared";
 import { useAgentSelection } from "../../hooks/useAgentSelection.ts";
 import type { AgentSelection } from "../../models/agentSelection.ts";
 import { Panel } from "../Panel.tsx";
@@ -6,8 +6,14 @@ import { ToolsTable } from "../ToolsTable.tsx";
 import { InstructionsContext } from "../InstructionsContext.tsx";
 import { AgentTree } from "../AgentHierarchy.tsx";
 
-export function LiveSessionView({ session }: { session: Session | undefined }) {
+type LiveSessionViewProps = { 
+  session: Session | undefined,
+  relevance?: FileRelevance[] | undefined
+}
+
+export function LiveSessionView({ session, relevance }: LiveSessionViewProps) {
     const agentSelection: AgentSelection = useAgentSelection(session);
+    const agentRelevance = relevance?.filter(x => x.agentId === agentSelection.agent?.agentId);
     return(
         <div className="grid">
           <Panel title="Agents">
@@ -17,7 +23,7 @@ export function LiveSessionView({ session }: { session: Session | undefined }) {
             <ToolsTable tools={agentSelection.tools} />
           </Panel>
           <Panel title={`Instructions Context: ${agentSelection.agent?.agentType ?? '-'}`}>
-            <InstructionsContext instructions={agentSelection.instructions} />
+            <InstructionsContext instructions={agentSelection.instructions} relevance={agentRelevance}/>
           </Panel>
         </div>
     )

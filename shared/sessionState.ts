@@ -94,7 +94,7 @@ export function applyEvent(session: Session, event: DashboardEvent): Session {
                 agentId: event.agentId,
                 agentType: event.agentType,
                 state: "working",
-                parentId: spawnerToolCall?.agentId ?? 'main',
+                parentId: spawnerToolCall?.agentId ?? getMainAgentId(session.sessionId),
                 description: spawnerToolCall?.description ?? 'No description',
                 spawnToolUseId: spawnerToolCall?.toolUseId
             }

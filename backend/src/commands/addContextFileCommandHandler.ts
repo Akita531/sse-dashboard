@@ -1,4 +1,4 @@
-import type { RawHookInput } from "@ccd/shared"
+import { getMainAgentId, type RawHookInput } from "@ccd/shared"
 import { createHash, randomUUID } from "node:crypto";
 import { database } from "../database/database.ts";
 
@@ -20,7 +20,7 @@ export function handleAddContextFileCommand({ rawInput, content, receivedAt }: A
         contextFileId = randomUUID();
         insertContextFile.run(contextFileId, hash, content, rawInput.file_path!);
     }
-    insertInstructionLoad.run(randomUUID(), contextFileId, rawInput.agent_id ?? `main_${rawInput.session_id}`, 
+    insertInstructionLoad.run(randomUUID(), contextFileId, rawInput.agent_id ?? getMainAgentId(rawInput.session_id!), 
         rawInput.file_path!, rawInput.memory_type ?? null, rawInput.load_reason ?? null, receivedAt);
 }
 

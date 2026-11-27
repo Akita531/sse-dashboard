@@ -1,4 +1,4 @@
-import type { RawHookInput } from "@ccd/shared"
+import { getMainAgentId, type RawHookInput } from "@ccd/shared"
 import { database } from "../database/database.ts";
 
 export type AddAgentCommand = {
@@ -18,7 +18,7 @@ export function handleAddAgentCommand({ rawInput, createdAt }: AddAgentCommand):
         return;
     }
     
-    const agentId = rawInput.agent_id ?? `main_${sessionId}`;
+    const agentId = rawInput.agent_id ?? getMainAgentId(sessionId);
     if(selectAgent.get(agentId)){
         return;
     }

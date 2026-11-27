@@ -17,6 +17,8 @@ const agentsTableSql = `CREATE TABLE IF NOT EXISTS agent (
     created_at INTEGER NOT NULL,
     ended_at INTEGER,
     session_id TEXT,
+    spawn_tool_use_id TEXT,
+    goal TEXT,
     FOREIGN KEY(session_id) REFERENCES session(id)
 );`
 
@@ -47,7 +49,6 @@ const hookTableSql = `CREATE TABLE IF NOT EXISTS hook (
     hook_event_name TEXT NOT NULL,
     agent_id TEXT NOT NULL,
     payload TEXT NOT NULL CHECK(json_valid(payload)),
-    FOREIGN KEY(agent_id) REFERENCES agent(id),
     FOREIGN KEY(session_id) REFERENCES session(id)
 );`
 
@@ -61,6 +62,19 @@ const transcriptTableSql = `CREATE TABLE IF NOT EXISTS transcript (
     FOREIGN KEY(session_id) REFERENCES session(id)
 );`
 
+const sectionScoreTableSql = `CREATE TABLE IF NOT EXISTS section_score (
+    id TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    agent_id TEXT NOT NULL,
+    file_hash TEXT NOT NULL,
+    section_index INTEGER NOT NULL,
+    method TEXT NOT NULL,
+    score REAL NOT NULL,
+    relevant INTEGER NOT NULL CHECK(relevant BETWEEN 0 AND 1),
+    evidence TEXT,
+    FOREIGN KEY(session_id) REFERENCES session(id)
+);`
+
 database.exec(`
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
@@ -70,5 +84,6 @@ database.exec(`
     ${contextFileLoadTableSql}
     ${hookTableSql}
     ${transcriptTableSql}
+    ${sectionScoreTableSql}
     `
 );

@@ -1,4 +1,4 @@
-import type { RawHookInput } from "@ccd/shared";
+import { getMainAgentId, type RawHookInput } from "@ccd/shared";
 import { database } from "../database/database.ts";
 import { randomUUID } from "node:crypto";
 
@@ -17,7 +17,7 @@ export function handleAddHookCommand({ rawInput, receivedAt }: AddHookCommand): 
     if(!validate(eventName, sessionId)){
         return;
     }
-    const agentId = rawInput.agent_id ?? `main_${sessionId}`;
+    const agentId = rawInput.agent_id ?? getMainAgentId(sessionId!);
     
     insertHook.run(randomUUID(), receivedAt, sessionId!, eventName!, agentId, JSON.stringify(rawInput));
 }

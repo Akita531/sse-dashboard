@@ -1,4 +1,4 @@
-import type { SessionSummary, Session } from "@ccd/shared";
+import type { SessionSummary, Session, FileRelevance } from "@ccd/shared";
 import { useEffect, useState } from "react";
 import { Panel } from "../Panel";
 import { LiveSessionView } from "./LiveSessionView";
@@ -8,6 +8,7 @@ export function HistorySessionsView() {
     const [summaries, setSummaries] = useState<SessionSummary[]>([]);
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [session, setSession] = useState<Session | undefined>(undefined);
+    const [relevance, setRelevance] = useState<FileRelevance[]>([]);
 
     useEffect(() => {
         let ignore = false;
@@ -28,11 +29,14 @@ export function HistorySessionsView() {
             return;
         }
         let ignore = false;
-        fetch(`/api/sessions/${encodeURIComponent(selectedId)}`)
-            .then(res => res.ok ? res.json() : undefined)
-            .then((data: Session | undefined) => {
+        const encodedSelectedId = encodeURIComponent(selectedId);
+        Promise.all([
+            fetch(`/api/sessions/${encodedSelectedId}`).then(res => res.ok ? res.json() : undefined),
+            fetch(`/api/sessions/${encodedSelectedId}/relevance`).then(res => res.ok ? res.json() : [])
+        ]).then(([sessionData, relevanceData]: [Session | undefined, FileRelevance[]]) => {
                 if(!ignore) {
-                    setSession(data);
+                    setSession(sessionData);
+                    setRelevance(relevanceData);
                 }
             })
             .catch(err => console.log(`ERROR: failed to load session with id ${selectedId}. `, err));
@@ -45,7 +49,7 @@ export function HistorySessionsView() {
             <Panel title="Sessions">
                 <SessionList summaries={summaries} selectedId={selectedId} onSelect={setSelectedId} />
             </Panel>
-            <LiveSessionView key={selectedId ?? 'none'} session={session}/>
+            <LiveSessionView key={selectedId ?? 'none'} session={session} relevance={relevance}/>
         </div>
     )
 }
